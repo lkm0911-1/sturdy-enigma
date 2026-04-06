@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kyungmin Lee | NMR Biophysics Researcher</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1a3a5c;
+      --accent: #2e7de9;
+      --accent-light: #e8f1fd;
+      --text: #1e2532;
+      --text-muted: #5a6478;
+      --bg: #f7f9fc;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 4px 24px rgba(30, 37, 50, 0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans KR', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f2443 0%, #1a3a5c 50%, #1e4d7b 100%);
+      display: flex;
+      align-items: center;
+      padding-top: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(46,125,233,0.15) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(46,125,233,0.1) 0%, transparent 70%);
+      bottom: -50px; left: 10%;
+      border-radius: 50%;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-text { color: white; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(46,125,233,0.25);
+      border: 1px solid rgba(46,125,233,0.4);
+      color: #93c5fd;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-name {
+      font-size: clamp(2.4rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 0.5rem;
+    }
+    .hero-name-kr {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: #93c5fd;
+      margin-bottom: 1.5rem;
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 480px;
+      margin-bottom: 2rem;
+    }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
+    .hero-tag {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.85);
+      font-size: 0.82rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.7rem 1.6rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: white; box-shadow: 0 4px 14px rgba(46,125,233,0.35); }
+    .btn-primary:hover { background: #1f6ed4; transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: white; border: 1px solid rgba(255,255,255,0.35); }
+    .btn-outline:hover { background: rgba(255,255,255,0.08); transform: translateY(-1px); }
+
+    .hero-visual { display: flex; justify-content: center; align-items: center; }
+    .molecule-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 2.5rem;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      width: 320px;
+    }
+    .molecule-icon { width: 140px; height: 140px; margin: 0 auto 1.5rem; }
+    .molecule-icon svg { width: 100%; height: 100%; }
+    .molecule-card h3 { color: white; font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .molecule-card p { color: rgba(255,255,255,0.55); font-size: 0.82rem; }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700;
+      color: var(--primary); margin-bottom: 1rem; letter-spacing: -0.5px;
+    }
+    .section-desc { font-size: 1rem; color: var(--text-muted); max-width: 600px; margin-bottom: 3rem; }
+    .divider { width: 48px; height: 4px; background: var(--accent); border-radius: 2px; margin-bottom: 1.5rem; }
+
+    /* ABOUT */
+    #about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .about-text p { color: var(--text-muted); font-size: 0.97rem; margin-bottom: 1.2rem; }
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; }
+    .info-list li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.92rem; }
+    .info-icon {
+      width: 34px; height: 34px; background: var(--accent-light);
+      border-radius: 8px; display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0; font-size: 1rem;
+    }
+    .info-label { font-weight: 600; color: var(--primary); display: block; font-size: 0.78rem; }
+    .info-value { color: var(--text-muted); }
+
+    /* RESEARCH */
+    #research { background: var(--bg); }
+    .research-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .research-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.75rem; transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .research-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+    .research-card-icon {
+      width: 48px; height: 48px; background: var(--accent-light);
+      border-radius: 12px; display: flex; align-items: center;
+      justify-content: center; font-size: 1.4rem; margin-bottom: 1.2rem;
+    }
+    .research-card h3 { font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+    .research-card p { font-size: 0.87rem; color: var(--text-muted); }
+
+    /* CURRENT PROJECT */
+    #project { background: var(--white); }
+    .project-feature {
+      background: linear-gradient(135deg, #0f2443 0%, #1a3a5c 100%);
+      border-radius: 24px; padding: 3rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; color: white;
+    }
+    .project-feature h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; }
+    .project-feature p { color: rgba(255,255,255,0.72); font-size: 0.95rem; margin-bottom: 1rem; }
+    .project-highlight {
+      display: inline-block;
+      background: rgba(46,125,233,0.25); border: 1px solid rgba(46,125,233,0.4);
+      color: #93c5fd; font-size: 0.82rem; padding: 0.3rem 0.75rem;
+      border-radius: 6px; margin-right: 0.5rem; margin-bottom: 0.5rem;
+    }
+    .project-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .stat-card {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px; padding: 1.25rem; text-align: center;
+    }
+    .stat-num { font-size: 1.8rem; font-weight: 700; color: #93c5fd; }
+    .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.55); margin-top: 0.25rem; }
+
+    /* METHODS */
+    #methods { background: var(--bg); }
+    .methods-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .method-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.75rem; display: flex; gap: 1.25rem;
+      align-items: flex-start; transition: box-shadow 0.2s;
+    }
+    .method-card:hover { box-shadow: var(--shadow); }
+    .method-num { font-size: 1.8rem; font-weight: 800; color: var(--accent); line-height: 1; min-width: 36px; }
+    .method-card h3 { font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 0.4rem; }
+    .method-card p { font-size: 0.87rem; color: var(--text-muted); }
+
+    /* CONTACT */
+    #contact { background: linear-gradient(135deg, #0f2443 0%, #1a3a5c 100%); color: white; text-align: center; }
+    #contact .section-label { color: #93c5fd; }
+    #contact .section-title { color: white; }
+    #contact .section-desc { color: rgba(255,255,255,0.6); margin: 0 auto 2.5rem; }
+    .contact-cards { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+    .contact-card {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px; padding: 1.75rem 2rem; text-decoration: none; color: white;
+      transition: all 0.2s; min-width: 200px;
+      display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+    }
+    .contact-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-3px); }
+    .contact-card-icon { font-size: 1.8rem; }
+    .contact-card-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); letter-spacing: 0.5px; text-transform: uppercase; font-weight: 600; }
+    .contact-card-value { font-size: 0.92rem; font-weight: 500; }
+
+    /* FOOTER */
+    footer { background: #080f1a; color: rgba(255,255,255,0.35); text-align: center; padding: 1.75rem 2rem; font-size: 0.82rem; }
+    footer a { color: rgba(255,255,255,0.55); text-decoration: none; }
+    footer a:hover { color: white; }
+
+    @media (max-width: 800px) {
+      .hero-inner, .about-grid, .project-feature { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .methods-grid, .research-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">Kyungmin Lee</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#project">Current Project</a></li>
+      <li><a href="#methods">Methods</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span>&#128300;</span>
+        <span>UST Master's Candidate &middot; 3rd Semester</span>
+      </div>
+      <h1 class="hero-name">Kyungmin Lee</h1>
+      <p class="hero-name-kr">이경민</p>
+      <p class="hero-desc">
+        NMR Biophysics Researcher at Korea Basic Science Institute (KBSI),
+        Ochang Center. Investigating protein&ndash;drug interactions using solution NMR spectroscopy.
+      </p>
+      <div class="hero-tags">
+        <span class="hero-tag">Protein NMR</span>
+        <span class="hero-tag">GPX4</span>
+        <span class="hero-tag">Drug Binding</span>
+        <span class="hero-tag">Biophysics</span>
+        <span class="hero-tag">KBSI Ochang</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#project" class="btn btn-primary">Current Research</a>
+        <a href="https://github.com/lkm0911-1" target="_blank" rel="noopener" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="molecule-card">
+        <div class="molecule-icon">
+          <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="70" cy="70" r="65" fill="rgba(46,125,233,0.08)" stroke="rgba(46,125,233,0.2)" stroke-width="1"/>
+            <path d="M30 100 C40 80, 50 90, 60 70 C70 50, 80 60, 90 40 C100 20, 110 30, 115 45" stroke="#2e7de9" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+            <path d="M42 94 C45 88, 52 88, 55 82" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.6"/>
+            <path d="M55 82 C58 76, 65 76, 68 70" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.6"/>
+            <circle cx="42" cy="94" r="4" fill="#2e7de9" opacity="0.7"/>
+            <circle cx="60" cy="70" r="4" fill="#2e7de9" opacity="0.7"/>
+            <circle cx="80" cy="57" r="4" fill="#2e7de9" opacity="0.7"/>
+            <circle cx="100" cy="38" r="4" fill="#2e7de9" opacity="0.7"/>
+            <rect x="55" y="108" width="48" height="18" rx="9" fill="rgba(46,125,233,0.2)" stroke="rgba(46,125,233,0.3)" stroke-width="1"/>
+            <text x="79" y="120" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#93c5fd">GPX4</text>
+            <g opacity="0.5">
+              <line x1="18" y1="125" x2="18" y2="110" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="24" y1="125" x2="24" y2="100" stroke="#93c5fd" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="30" y1="125" x2="30" y2="115" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="36" y1="125" x2="36" y2="105" stroke="#93c5fd" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="42" y1="125" x2="42" y2="118" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="18" y1="125" x2="42" y2="125" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+            </g>
+          </svg>
+        </div>
+        <h3>Protein NMR Spectroscopy</h3>
+        <p>GPX4 structure &amp; drug binding studies</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label">About</p>
+        <h2 class="section-title">연구자 소개</h2>
+        <div class="divider"></div>
+        <p>
+          저는 한국기초과학지원연구원(KBSI) 오창센터 NMR Biophysics 연구유닛 소속으로,
+          UST(과학기술연합대학원대학교) 석사과정 3학기에 재학 중입니다.
+        </p>
+        <p>
+          단백질 NMR 분광학을 전문으로 하며, 용액 상태의 단백질 구조와 동역학,
+          그리고 단백질-약물 상호작용 연구에 집중하고 있습니다.
+          특히 페로토시스(ferroptosis)의 핵심 조절 단백질인 GPX4를 타겟으로
+          다양한 약물 후보 물질과의 결합 특성을 규명하는 연구를 수행 중입니다.
+        </p>
+        <p>
+          NMR은 원자 수준에서 단백질의 구조와 움직임을 관찰할 수 있는 강력한 도구로,
+          신약 개발 및 단백질 기능 연구에 중요한 역할을 합니다.
+        </p>
+      </div>
+      <div>
+        <ul class="info-list">
+          <li>
+            <div class="info-icon">&#127963;</div>
+            <div>
+              <span class="info-label">소속 기관</span>
+              <span class="info-value">한국기초과학지원연구원 (KBSI)</span>
+            </div>
+          </li>
+          <li>
+            <div class="info-icon">&#128205;</div>
+            <div>
+              <span class="info-label">센터 / 연구유닛</span>
+              <span class="info-value">오창센터 &middot; NMR Biophysics 연구유닛</span>
+            </div>
+          </li>
+          <li>
+            <div class="info-icon">&#127891;</div>
+            <div>
+              <span class="info-label">학위 과정</span>
+              <span class="info-value">UST 석사과정 3학기 (재학 중)</span>
+            </div>
+          </li>
+          <li>
+            <div class="info-icon">&#128300;</div>
+            <div>
+              <span class="info-label">연구 분야</span>
+              <span class="info-value">Protein NMR Spectroscopy</span>
+            </div>
+          </li>
+          <li>
+            <div class="info-icon">&#129516;</div>
+            <div>
+              <span class="info-label">현재 연구 타겟</span>
+              <span class="info-value">GPX4 단백질 &middot; 약물 결합 연구</span>
+            </div>
+          </li>
+          <li>
+            <div class="info-icon">&#128187;</div>
+            <div>
+              <span class="info-label">GitHub</span>
+              <span class="info-value"><a href="https://github.com/lkm0911-1" target="_blank" rel="noopener" style="color:var(--accent)">github.com/lkm0911-1</a></span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="section-inner">
+    <p class="section-label">Research Interests</p>
+    <h2 class="section-title">연구 관심 분야</h2>
+    <p class="section-desc">NMR 분광학을 기반으로 단백질의 구조·동역학·상호작용을 원자 수준에서 규명합니다.</p>
+    <div class="research-grid">
+      <div class="research-card">
+        <div class="research-card-icon">&#128225;</div>
+        <h3>Solution NMR Spectroscopy</h3>
+        <p>용액 상태에서 단백질의 구조와 동역학을 고해상도로 분석하는 핵심 기법을 활용합니다.</p>
+      </div>
+      <div class="research-card">
+        <div class="research-card-icon">&#129516;</div>
+        <h3>Protein Structure &amp; Dynamics</h3>
+        <p>단백질의 3차원 구조 결정 및 나노초~마이크로초 범위의 내부 운동 특성을 연구합니다.</p>
+      </div>
+      <div class="research-card">
+        <div class="research-card-icon">&#128138;</div>
+        <h3>Protein&ndash;Drug Interactions</h3>
+        <p>약물 후보 물질이 단백질 표적에 결합하는 부위, 친화도, 결합 방식을 NMR로 규명합니다.</p>
+      </div>
+      <div class="research-card">
+        <div class="research-card-icon">&#128293;</div>
+        <h3>Ferroptosis &amp; GPX4</h3>
+        <p>산화 스트레스 유발 세포사(페로토시스)의 핵심 조절인자인 GPX4 단백질을 연구 타겟으로 합니다.</p>
+      </div>
+      <div class="research-card">
+        <div class="research-card-icon">&#129514;</div>
+        <h3>Biophysical Methods</h3>
+        <p>NMR 외에도 다양한 생물리학적 기법을 병용하여 단백질 상호작용을 다각도로 분석합니다.</p>
+      </div>
+      <div class="research-card">
+        <div class="research-card-icon">&#128187;</div>
+        <h3>Structural Bioinformatics</h3>
+        <p>실험 데이터를 바탕으로 단백질 구조 분석 및 분자 모델링을 수행합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="project">
+  <div class="section-inner">
+    <p class="section-label">Current Project</p>
+    <h2 class="section-title">진행 중인 연구</h2>
+    <p class="section-desc">현재 GPX4 단백질을 중심으로 약물 결합 메커니즘을 NMR로 규명하고 있습니다.</p>
+    <div class="project-feature">
+      <div>
+        <h2>GPX4 단백질과 약물 결합 연구</h2>
+        <p>
+          GPX4(Glutathione Peroxidase 4)는 세포막의 지질 과산화물을 환원시키는 핵심 효소로,
+          페로토시스(ferroptosis) 억제에 필수적인 역할을 합니다.
+          암·신경퇴행성 질환 등 다양한 질병에서 치료 타겟으로 주목받고 있습니다.
+        </p>
+        <p>
+          NMR Chemical Shift Perturbation(CSP) 분석을 통해 다양한 약물 후보물질이
+          GPX4에 결합하는지 여부와 그 결합 부위 및 친화도(K&#8336;)를 체계적으로 스크리닝하고 있습니다.
+        </p>
+        <div style="margin-top:1.25rem;">
+          <span class="project-highlight">NMR-based Screening</span>
+          <span class="project-highlight">Chemical Shift Perturbation</span>
+          <span class="project-highlight">Drug Discovery</span>
+          <span class="project-highlight">Ferroptosis</span>
+        </div>
+      </div>
+      <div class="project-stats">
+        <div class="stat-card">
+          <div class="stat-num">GPX4</div>
+          <div class="stat-label">Target Protein</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">NMR</div>
+          <div class="stat-label">Primary Method</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">CSP</div>
+          <div class="stat-label">Analysis Approach</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">KBSI</div>
+          <div class="stat-label">Ochang Center</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="methods">
+  <div class="section-inner">
+    <p class="section-label">Methods &amp; Techniques</p>
+    <h2 class="section-title">연구 방법론</h2>
+    <p class="section-desc">단백질 NMR 연구에 사용되는 주요 실험 및 분석 기법들입니다.</p>
+    <div class="methods-grid">
+      <div class="method-card">
+        <div class="method-num">01</div>
+        <div>
+          <h3>Heteronuclear NMR Experiments</h3>
+          <p>HSQC, HMQC 등 2D/3D 이종핵 NMR 실험으로 단백질 잔기별 신호를 귀속(assignment)합니다.</p>
+        </div>
+      </div>
+      <div class="method-card">
+        <div class="method-num">02</div>
+        <div>
+          <h3>Chemical Shift Perturbation (CSP)</h3>
+          <p>리간드(약물) 첨가 전후의 화학적 이동 변화를 통해 결합 부위와 친화도(K&#8336;)를 정량합니다.</p>
+        </div>
+      </div>
+      <div class="method-card">
+        <div class="method-num">03</div>
+        <div>
+          <h3>Isotope Labeling &amp; Protein Preparation</h3>
+          <p>E. coli 발현 시스템을 이용해 <sup>15</sup>N/<sup>13</sup>C 동위원소 표지 단백질을 생산·정제합니다.</p>
+        </div>
+      </div>
+      <div class="method-card">
+        <div class="method-num">04</div>
+        <div>
+          <h3>Structure Determination &amp; Analysis</h3>
+          <p>NOE 제약 조건과 CYANA/XPLOR 등 소프트웨어를 이용해 용액 단백질 구조를 결정하고 분석합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">연락처</h2>
+    <p class="section-desc">연구 협력이나 문의 사항은 아래 채널을 통해 연락주세요.</p>
+    <div class="contact-cards">
+      <a href="https://github.com/lkm0911-1" target="_blank" rel="noopener" class="contact-card">
+        <span class="contact-card-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </span>
+        <span class="contact-card-label">GitHub</span>
+        <span class="contact-card-value">lkm0911-1</span>
+      </a>
+      <div class="contact-card" style="cursor:default;">
+        <span class="contact-card-icon">&#127963;</span>
+        <span class="contact-card-label">Institution</span>
+        <span class="contact-card-value">KBSI Ochang Center</span>
+      </div>
+      <div class="contact-card" style="cursor:default;">
+        <span class="contact-card-icon">&#127891;</span>
+        <span class="contact-card-label">University</span>
+        <span class="contact-card-value">UST</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Kyungmin Lee (이경민) &middot; KBSI NMR Biophysics &middot; Ochang Center &nbsp;|&nbsp;
+  <a href="https://github.com/lkm0911-1" target="_blank" rel="noopener">GitHub</a></p>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
